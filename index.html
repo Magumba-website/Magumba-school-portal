@@ -139,6 +139,25 @@
         <small><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-circle-letter-c preview-icon"><path d="M15 9.354a4 4 0 1 0 0 5.292"/><circle cx="12" cy="12" r="10"/></svg> 2026 Magumba School. All rights reserved.</small>
 
     </footer>
-    <script src="script.js"></script>
+    
+<!-- Firebase connection -->
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+
+<script>
+const firebaseConfig = {
+  apiKey: "AIzaSyBRpEmHMZq8pmXNKxqZgs53TRj32x11aGE",
+  authDomain: "magumba-school-portal-7dbb6.firebaseapp.com",
+  projectId: "magumba-school-portal-7dbb6",
+  storageBucket: "magumba-school-portal-7dbb6.firebasestorage.app",
+  messagingSenderId: "713350844299",
+  appId: "1:713350844299:web:630ce23b8cf732a05ea98e",
+  measurementId: "G-1K852MWPSG"
+};
+
+firebase.initializeApp(firebaseConfig);
+</script>
+
+<script src="script.js"></script>
 </body>
 </html>
