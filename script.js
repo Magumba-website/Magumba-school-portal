@@ -111,11 +111,43 @@
         document.getElementById("searchInput")
         .addEventListener("input", displayResources);
 
-        // student login
 
-        document.getElementById("resultLogin").addEventListener("click", function(){
-            alert("student login will be connected to firebase.");
-        });
+        
+// Student login and registration
+const loginButton = document.getElementById("resultLogin");
+
+if (loginButton) {
+    loginButton.addEventListener("click", async function() {
+
+        const email = prompt("Enter your student email:");
+        if (!email) return;
+
+        const password = prompt("Enter your password:");
+        if (!password) return;
+
+        const createAccount = confirm(
+            "Are you a new student? Press OK to register. Press Cancel to login."
+        );
+
+        try {
+            let result;
+
+            if (createAccount) {
+                result = await firebase.auth()
+                    .createUserWithEmailAndPassword(email.trim(), password);
+            } else {
+                result = await firebase.auth()
+                    .signInWithEmailAndPassword(email.trim(), password);
+            }
+
+            alert("Welcome to Magumba School Portal!");
+
+        } catch (error) {
+            alert("Login error: " + error.message);
+        }
+    });
+}
+
 
         //7.initialize website
 
