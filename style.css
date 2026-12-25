@@ -331,7 +331,9 @@ border-color: #0757b5;
         padding: 14px;
     }
     .tie{
+        display:grid;
         padding:2px;
+        grid-template-columns:repeat(1,1fr);
     }
     .old{
         padding:1px;
