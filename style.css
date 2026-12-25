@@ -330,4 +330,14 @@ border-color: #0757b5;
     .search-box button{
         padding: 14px;
     }
+    .tie{
+        padding:10px;
+        width:100,%;
+    }
+    .old{
+        width:380px;
+    }
+    .new{
+        width:380px;
+    }
 }
