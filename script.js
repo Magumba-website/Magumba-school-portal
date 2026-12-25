@@ -75,7 +75,7 @@
                 <span class="resource-type">
                     ${item.type}
                 </span>
-                    <h3>${item.tittle}</h3>
+                    <h3>${item.title}</h3>
                     <p>Subject: ${item.subject}</p>
                     <p> Class: ${item.class}</p>
                     <a href="${item.url}" target="_blank" rel="noopener noreferrer"> open document </a>
