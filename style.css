@@ -332,14 +332,14 @@ border-color: #0757b5;
     }
     .tie{
         padding:10px;
-        width:100,%;
+        width:100%;
     }
     .old{
-        width:100px;
+        width:auto;
         padding:2px;
     }
     .new{
-        width:100px;
+        width:auto;
         padding:2px
     }
 }
