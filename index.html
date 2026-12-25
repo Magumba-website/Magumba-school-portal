@@ -159,5 +159,49 @@ firebase.initializeApp(firebaseConfig);
 </script>
 
 <script src="script.js"></script>
+        <div class= "div1" >
+        <p>Time:</p>
+        <p id = "clock"></p>
+    </div>
+    <p class="t">Here  We Go.</p>
+    <marquee class="box">
+        <p class="r">
+            Magumba school learning portal.
+            We support teaching and learning through science and technology.
+            We value, care and support 24/7 .Learn better, Achieve More. For more help contact us via tel +255625384926.
+            
+        </p>
+        <img src="file.png">
+        <img src="file1.jpg">
+        <img src="file2.jpg">
+        <img src="file3.jpg">
+        <img src="file4.jpg">
+        <img src="file5.jpg">
+        <img src="file6.jpg">
+        <img src="file7.jpg">
+        <img src="file8.jpg">
+        <img src="file9.jpg">
+        <img src="file10.jpg">
+        <img src="file11.jpg">
+        <img src="file12.jpg">
+        <img src="file13.jpg">
+        <img src="file14.jpg">
+        <img src="file15.jpg">
+        <img src="file16.jpg">
+        <img src="file17.jpg">
+        <img src="file18.jpg">
+        <img src="file19.jpg">
+        
+    </marquee>
+    <script>
+        const clock = document.getElementById("clock");
+        function updateClock() {
+            clock.textContent = new Date().toLocaleTimeString();
+            
+        }
+        updateClock()
+        setInterval(updateClock, 1000)
+        
+    </script>
 </body>
 </html>
