@@ -331,15 +331,12 @@ border-color: #0757b5;
         padding: 14px;
     }
     .tie{
-        padding:10px;
-        width:100%;
-    }
-    .old{
-        width:auto;
         padding:2px;
     }
+    .old{
+        padding:1px;
+    }
     .new{
-        width:auto;
-        padding:2px
+        padding:1px
     }
 }
