@@ -333,12 +333,12 @@ border-color: #0757b5;
     .tie{
         display:grid;
         padding:2px;
-        grid-template-columns:repeat(1,1fr);
+        grid-template-columns:repeat(2,1fr);
     }
     .old{
         padding:1px;
     }
-    .new{
+    .new1{
         padding:1px
     }
 }
