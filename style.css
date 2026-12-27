@@ -273,6 +273,13 @@ border-color: #0757b5;
 .result-box h3{
     color: #1619eb;
 }
+
+/* Center Student Login button */
+#resultLogin {
+    display: block;
+    margin: 20px auto;
+}
+
 /*footer*/
 
 .footer{
