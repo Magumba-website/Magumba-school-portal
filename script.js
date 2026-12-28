@@ -12,58 +12,68 @@ const navigation = document.getElementById("navigation");
 
 if (menuBtn && navigation) {
   menuBtn.addEventListener("click", function () {
-    navigation.classList.toggle("show");
+    const isOpen = navigation.classList.toggle("show");
+    menuBtn.setAttribute("aria-expanded", String(isOpen));
+  });
+
+  navigation.querySelectorAll("a").forEach(function (link) {
+    link.addEventListener("click", function () {
+      navigation.classList.remove("show");
+      menuBtn.setAttribute("aria-expanded", "false");
+    });
   });
 }
-
-document.querySelectorAll(".navigation a").forEach(function(link) {
-  link.addEventListener("click", function() {
-    if (navigation) navigation.classList.remove("show");
-  });
-});
 
 // Class selection
 const classButtons = document.querySelectorAll(".class-card");
 
-classButtons.forEach(function(button) {
-  button.addEventListener("click", function() {
-    classButtons.forEach(function(item) {
+classButtons.forEach(function (button) {
+  button.addEventListener("click", function () {
+    classButtons.forEach(function (item) {
       item.classList.remove("selected");
     });
 
     button.classList.add("selected");
-    selectedClass = button.dataset.class;
+    selectedClass = button.dataset.class || "All";
     displayResources();
   });
 });
 
-// Load materials automatically from Google Drive API
+// Load materials from Google Apps Script
 function loadMaterials() {
   const callbackName = "magumbaMaterialsCallback";
   const script = document.createElement("script");
 
-  window[callbackName] = function(data) {
-    resources = data.materials || [];
+  window[callbackName] = function (data) {
+    if (!data || !Array.isArray(data.materials)) {
+      showMessage("Materials could not be loaded correctly.");
+      cleanup();
+      return;
+    }
+
+    resources = data.materials;
     displayResources();
 
     console.log("Materials loaded:", resources.length);
+    cleanup();
+  };
 
+  function cleanup() {
     delete window[callbackName];
     script.remove();
-  };
+  }
 
   script.src = API_URL + "?callback=" + callbackName;
 
-  script.onerror = function() {
-    showMessage("Unable to load materials. Please try again.");
-    delete window[callbackName];
-    script.remove();
+  script.onerror = function () {
+    showMessage("Unable to load materials. Please check your internet connection.");
+    cleanup();
   };
 
   document.head.appendChild(script);
 }
 
-// Display resources
+// Display learning resources
 function displayResources() {
   const resourceList = document.getElementById("resourceList");
   const emptyMessage = document.getElementById("emptyMessage");
@@ -75,7 +85,7 @@ function displayResources() {
 
   resourceList.innerHTML = "";
 
-  const filteredResources = resources.filter(function(item) {
+  const filteredResources = resources.filter(function (item) {
     const searchableText = [
       item.title,
       item.subject,
@@ -85,14 +95,16 @@ function displayResources() {
 
     const matchesSearch = searchableText.includes(searchText);
 
+    const itemClass = String(item.class || "").toLowerCase();
+
     const matchesClass =
       selectedClass === "All" ||
-      item.class.toLowerCase() === selectedClass.toLowerCase();
+      itemClass === selectedClass.toLowerCase();
 
     return matchesSearch && matchesClass;
   });
 
-  filteredResources.forEach(function(item) {
+  filteredResources.forEach(function (item) {
     const card = document.createElement("div");
     card.className = "resource-card";
 
@@ -101,26 +113,43 @@ function displayResources() {
 
     const details = document.createElement("p");
     details.textContent =
-      "Class: " + item.class +
+      "Class: " + (item.class || "Not specified") +
       " | Type: " + (item.type || "Learning material");
-
-    const view = document.createElement("a");
-    view.href = item.url;
-    view.target = "_blank";
-    view.rel = "noopener";
-    view.textContent = "View Material";
-
-    const download = document.createElement("a");
-    download.href = item.downloadUrl || item.url;
-    download.target = "_blank";
-    download.rel = "noopener";
-    download.textContent = "Download";
 
     card.appendChild(title);
     card.appendChild(details);
-    card.appendChild(view);
-    card.appendChild(document.createTextNode(" "));
-    card.appendChild(download);
+
+    const materialUrl = getSafeUrl(item.url);
+    const downloadUrl = getSafeUrl(item.downloadUrl || item.url);
+
+    if (materialUrl) {
+      const view = document.createElement("a");
+      view.href = materialUrl;
+      view.target = "_blank";
+      view.rel = "noopener noreferrer";
+      view.textContent = "View Material";
+      card.appendChild(view);
+    }
+
+    if (downloadUrl) {
+      const download = document.createElement("a");
+      download.href = downloadUrl;
+      download.target = "_blank";
+      download.rel = "noopener noreferrer";
+      download.textContent = "Download";
+
+      if (materialUrl) {
+        card.appendChild(document.createTextNode(" "));
+      }
+
+      card.appendChild(download);
+    }
+
+    if (!materialUrl && !downloadUrl) {
+      const unavailable = document.createElement("p");
+      unavailable.textContent = "Material link unavailable.";
+      card.appendChild(unavailable);
+    }
 
     resourceList.appendChild(card);
   });
@@ -130,13 +159,32 @@ function displayResources() {
 
   if (filteredResources.length === 0) {
     emptyMessage.textContent = resources.length === 0
-      ? "Loading materials or no materials available."
+      ? "No learning materials available at the moment."
       : "No matching learning materials found.";
   }
 }
 
+// Validate material links
+function getSafeUrl(value) {
+  if (!value) return null;
+
+  try {
+    const url = new URL(value, window.location.href);
+
+    if (url.protocol !== "https:" && url.protocol !== "http:") {
+      return null;
+    }
+
+    return url.href;
+  } catch (error) {
+    return null;
+  }
+}
+
+// Display messages
 function showMessage(message) {
   const emptyMessage = document.getElementById("emptyMessage");
+
   if (emptyMessage) {
     emptyMessage.textContent = message;
     emptyMessage.style.display = "block";
@@ -159,12 +207,17 @@ if (searchBtn) {
 const loginButton = document.getElementById("resultLogin");
 
 if (loginButton) {
-  loginButton.addEventListener("click", async function() {
+  loginButton.addEventListener("click", async function () {
     const email = prompt("Enter your student email:");
-    if (!email) return;
+    if (!email || !email.trim()) return;
 
     const password = prompt("Enter your password:");
     if (!password) return;
+
+    if (!window.firebase || !firebase.auth) {
+      alert("Login service is currently unavailable. Please try again later.");
+      return;
+    }
 
     const createAccount = confirm(
       "Are you a new student? Press OK to register. Press Cancel to login."
@@ -173,11 +226,13 @@ if (loginButton) {
     try {
       if (createAccount) {
         await firebase.auth().createUserWithEmailAndPassword(
-          email.trim(), password
+          email.trim(),
+          password
         );
       } else {
         await firebase.auth().signInWithEmailAndPassword(
-          email.trim(), password
+          email.trim(),
+          password
         );
       }
 
@@ -188,6 +243,8 @@ if (loginButton) {
   });
 }
 
-// Start
+// Start portal
+displayResources();
 loadMaterials();
+
 console.log("Magumba School Portal is running!");
