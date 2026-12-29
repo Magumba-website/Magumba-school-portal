@@ -333,3 +333,20 @@ displayResources();
 loadMaterials();
 
 console.log("Magumba School Portal is running!");
+
+
+
+//Time
+
+<script>
+const clock = document.getElementById("clock");
+
+function updateClock() {
+    if (clock) {
+        clock.textContent = new Date().toLocaleTimeString("en-TZ");
+    }
+}
+
+updateClock();
+setInterval(updateClock, 1000);
+</script>
