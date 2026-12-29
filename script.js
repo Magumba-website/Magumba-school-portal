@@ -338,7 +338,7 @@ console.log("Magumba School Portal is running!");
 
 //Time
 
-<script>
+
 const clock = document.getElementById("clock");
 
 function updateClock() {
@@ -349,4 +349,4 @@ function updateClock() {
 
 updateClock();
 setInterval(updateClock, 1000);
-</script>
+
