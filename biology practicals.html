@@ -1,0 +1,359 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Biology Practicals | Magumba School</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f3f6fa;
+    color: #253247;
+}
+
+header {
+    background: #123b60;
+    color: white;
+    padding: 25px 15px;
+    text-align: center;
+}
+
+header h1 {
+    color: #f5c45e;
+    margin-bottom: 10px;
+}
+
+header p {
+    line-height: 1.6;
+}
+
+.home {
+    display: inline-block;
+    margin-top: 15px;
+    color: white;
+    text-decoration: none;
+    background: #d5a33e;
+    padding: 10px 18px;
+    border-radius: 6px;
+}
+
+.container {
+    max-width: 1100px;
+    margin: 30px auto;
+    padding: 15px;
+}
+
+.levels {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.level-card {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 3px 12px #00000012;
+}
+
+.level-card h2 {
+    color: #123b60;
+    margin-bottom: 12px;
+}
+
+.level-card p {
+    color: #65758b;
+    margin-bottom: 18px;
+}
+
+.categories {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+}
+
+button {
+    cursor: pointer;
+    border: none;
+    border-radius: 7px;
+    padding: 13px;
+    background: #123b60;
+    color: white;
+    font-size: 14px;
+    transition: 0.2s;
+}
+
+button:hover {
+    background: #d5a33e;
+    color: #142d43;
+}
+
+.section-title {
+    margin: 30px 0 15px;
+    color: #123b60;
+}
+
+#materials {
+    margin-top: 30px;
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    min-height: 150px;
+}
+
+.file-card {
+    padding: 15px;
+    margin: 10px 0;
+    background: #f3f6fa;
+    border-left: 4px solid #d5a33e;
+    border-radius: 6px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+.file-card a {
+    color: #123b60;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.file-card a:hover {
+    color: #d5a33e;
+}
+
+.status {
+    color: #65758b;
+    padding: 15px 0;
+    text-align: center;
+}
+
+footer {
+    background: #123b60;
+    color: white;
+    padding: 20px;
+    text-align: center;
+    margin-top: 40px;
+}
+
+@media(max-width:650px) {
+    .levels {
+        grid-template-columns: 1fr;
+    }
+
+    .categories {
+        grid-template-columns: 1fr;
+    }
+
+    .file-card {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>MAGUMBA SCHOOL</h1>
+    <h2>Biology Practical Resources</h2>
+    <p>O-Level and A-Level Biology Practical Learning Centre</p>
+    <a class="home" href="index.html">← Back to Home</a>
+</header>
+
+<main class="container">
+
+    <h2 class="section-title">Choose Your Education Level</h2>
+
+    <div class="levels">
+
+        <div class="level-card">
+            <h2>O-LEVEL BIOLOGY</h2>
+            <p>Forms I - IV</p>
+
+            <div class="categories">
+                <button onclick="loadMaterials('O_LEVEL','PRACTICAL_NOTES')">
+                    📘 Practical Notes
+                </button>
+
+                <button onclick="loadMaterials('O_LEVEL','GUIDELINES')">
+                    🧪 Guidelines
+                </button>
+
+                <button onclick="loadMaterials('O_LEVEL','PAST_PAPERS')">
+                    📄 Past Papers
+                </button>
+            </div>
+        </div>
+
+        <div class="level-card">
+            <h2>A-LEVEL BIOLOGY</h2>
+            <p>Forms V - VI</p>
+
+            <div class="categories">
+                <button onclick="loadMaterials('A_LEVEL','PRACTICAL_NOTES')">
+                    📘 Practical Notes
+                </button>
+
+                <button onclick="loadMaterials('A_LEVEL','GUIDELINES')">
+                    🧪 Guidelines
+                </button>
+
+                <button onclick="loadMaterials('A_LEVEL','PAST_PAPERS')">
+                    📄 Past Papers
+                </button>
+            </div>
+        </div>
+
+    </div>
+
+    <section id="materials">
+        <h2 class="section-title">Available Learning Materials</h2>
+        <p class="status">
+            Select a level and category to load Biology materials.
+        </p>
+    </section>
+
+</main>
+
+<footer>
+    <p>© 2026 Magumba School Learning Portal</p>
+    <p>Quality Biology Practical Education</p>
+</footer>
+
+<script>
+
+// ==================================
+// GOOGLE DRIVE CONFIGURATION
+// ==================================
+
+const API_KEY = "YOUR_GOOGLE_API_KEY";
+
+const FOLDERS = {
+    O_LEVEL: {
+        PRACTICAL_NOTES: "YOUR_O_NOTES_FOLDER_ID",
+        GUIDELINES: "YOUR_O_GUIDELINES_FOLDER_ID",
+        PAST_PAPERS: "YOUR_O_PAST_PAPERS_FOLDER_ID"
+    },
+
+    A_LEVEL: {
+        PRACTICAL_NOTES: "YOUR_A_NOTES_FOLDER_ID",
+        GUIDELINES: "YOUR_A_GUIDELINES_FOLDER_ID",
+        PAST_PAPERS: "YOUR_A_PAST_PAPERS_FOLDER_ID"
+    }
+};
+
+// ==================================
+// LOAD MATERIALS FROM GOOGLE DRIVE
+// ==================================
+
+async function loadMaterials(level, category) {
+
+    const area = document.getElementById("materials");
+    const folderId = FOLDERS[level][category];
+
+    area.innerHTML = `
+        <h2>${level.replace("_", "-")} ${category.replaceAll("_", " ")}</h2>
+        <p class="status">Loading materials from Google Drive...</p>
+    `;
+
+    if (!API_KEY || API_KEY === "YOUR_GOOGLE_API_KEY" ||
+        !folderId || folderId.startsWith("YOUR_")) {
+
+        area.innerHTML += `
+            <p class="status">
+                Please configure your Google Drive API key and folder IDs.
+            </p>
+        `;
+        return;
+    }
+
+    try {
+
+        const query = encodeURIComponent(
+            `'${folderId}' in parents and trashed = false`
+        );
+
+        const fields = "files(id,name,mimeType,webViewLink,modifiedTime)";
+
+        const url =
+            `https://www.googleapis.com/drive/v3/files` +
+            `?q=${query}` +
+            `&fields=${encodeURIComponent(fields)}` +
+            `&orderBy=name` +
+            `&pageSize=100` +
+            `&key=${encodeURIComponent(API_KEY)}`;
+
+        const response = await fetch(url);
+
+        if (!response.ok) {
+            throw new Error("Google Drive API error: " + response.status);
+        }
+
+        const data = await response.json();
+
+        area.innerHTML = `
+            <h2>${level.replace("_", "-")} - ${category.replaceAll("_", " ")}</h2>
+        `;
+
+        if (!data.files || data.files.length === 0) {
+            area.innerHTML += `
+                <p class="status">No materials found in this folder.</p>
+            `;
+            return;
+        }
+
+        data.files.forEach(file => {
+
+            if (file.mimeType === "application/vnd.google-apps.folder") {
+                return;
+            }
+
+            const fileLink = file.webViewLink ||
+                `https://drive.google.com/file/d/${file.id}/view`;
+
+            const card = document.createElement("div");
+            card.className = "file-card";
+
+            const name = document.createElement("span");
+            name.textContent = "📄 " + file.name;
+
+            const link = document.createElement("a");
+            link.href = fileLink;
+            link.target = "_blank";
+            link.rel = "noopener noreferrer";
+            link.textContent = "Open Material ↗";
+
+            card.append(name, link);
+            area.appendChild(card);
+        });
+
+    } catch (error) {
+
+        area.innerHTML = `
+            <h2>Unable to Load Materials</h2>
+            <p class="status">
+                ${error.message}. Check your API key,
+                folder permissions and internet connection.
+            </p>
+        `;
+
+        console.error(error);
+    }
+}
+
+</script>
+
+</body>
+</html>
